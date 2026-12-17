@@ -6,6 +6,16 @@ Write all project documentation in English. This includes READMEs, technical
 guides, articles, captions, diagram labels, alt text and slides. When renaming
 headings, update links to those sections throughout the repository.
 
+## Web images and videos
+
+Use captions only when they add information the image or video cannot
+convey on its own. Include essential visual information in image alt text.
+
+Keep original media outside the repository. Resize and compress images and
+videos for their display size. Check the file size and verify that labels,
+small parts and motion remain clear on desktop and mobile. Trim videos to
+the relevant action and use a lightweight poster with `preload="none"`.
+
 ## Design of explanations
 
 These principles apply to documentation, diagrams, presentations and other

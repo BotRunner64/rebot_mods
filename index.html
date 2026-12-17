@@ -6,37 +6,297 @@
   <title>reBot Mods</title>
   <style>
     body {
-      max-width: 42rem;
+      max-width: 62rem;
       margin: 2rem auto;
       padding: 0 1rem;
       font: 1rem/1.55 Arial, sans-serif;
       color: #181818;
       background: white;
     }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.125rem; margin: 1.5em 0 .4em; }
-    p, ul { margin: .5em 0; }
-    ul { padding-left: 1.25em; }
-    img, video { max-width: 100%; height: auto; }
+    h1 { font-size: 1.5rem; margin: 0; }
+    h2 { font-size: 1.125rem; margin: 1.5em 0 .6em; }
+    p { margin: .5em 0; }
+    img { display: block; width: 100%; height: auto; }
+    a[aria-haspopup="dialog"] { cursor: zoom-in; }
+    html:has(#preview[open]) { overflow: hidden; }
+    #preview, #preview button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-out;
+    }
+    #preview { max-width: none; max-height: none; }
+    #preview::backdrop { background: rgb(0 0 0 / 80%); }
+    #preview button { display: block; }
+    #preview img { width: auto; max-width: 96vw; max-height: 94vh; max-height: 94dvh; }
+    .workstation, .views, .mounts, .assembly { display: grid; gap: 1.25rem; }
+    .views, .mounts {
+      grid-template-columns: repeat(3, 1fr);
+      margin: 1rem 0;
+      text-align: center;
+      font-size: .9rem;
+    }
+    figure { margin: 0; }
+    figcaption { margin-top: .3rem; }
+    .mounts a[download] { white-space: nowrap; }
+    .diagram {
+      display: block;
+      width: 100%;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .diagram svg { display: block; width: 100%; }
+    .callouts {
+      opacity: 0;
+      fill: #1322a4;
+      font: 500 36px Arial, sans-serif;
+      transition: opacity .14s;
+    }
+    .callouts path {
+      fill: none;
+      stroke: #1322a4;
+      stroke-width: 3;
+    }
+    .callouts circle { fill: #d52c12; stroke: #fff; stroke-width: 3; r: 10px; }
+    .diagram:is(:focus-visible, [aria-pressed="true"]) .callouts { opacity: 1; }
+    @media (hover: hover) {
+      .diagram:hover .callouts { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .callouts { transition: none; }
+    }
+    details { margin: 1.4rem 0; border-top: 1px solid #ddd; }
+    summary { padding: .7rem 0; cursor: pointer; font-weight: bold; }
+    .assembly { font-size: .95rem; align-items: start; }
+    .assembly ul { margin: .4em 0 1.1em; padding-left: 1.3em; }
+    .assembly li { margin: .3em 0; }
+    .assembly h3 { font-size: 1rem; margin: 0; }
+    .section-view { text-align: center; }
+    .section-view label { cursor: pointer; padding: .5em .25em; }
+    .section-view .diagram { max-width: 25rem; }
+    .section-view .callouts { font-size: 15px; }
+    .section-view .callouts path { stroke-width: 1.2; }
+    .section-view p { text-align: left; }
+    .section-view:has(#base-view:checked) .upper,
+    .section-view:has(#upper-view:checked) .base { display: none; }
+    @media (max-width: 40rem) {
+      .views { grid-template-columns: 1fr 1fr; gap: .65rem; }
+      .overhead { grid-column: 1 / -1; grid-row: 1; }
+      .views { font-size: .8125rem; }
+    }
+    @media (max-width: 49.99rem) {
+      .mounts { grid-template-columns: 1fr; gap: .6rem; }
+      .mounts figure { display: flex; align-items: center; max-width: 27rem; margin: auto; width: 100%; }
+      .mounts figcaption { width: 7.2rem; text-align: left; margin-left: 1rem; }
+      .mounts .diagram { flex: 1; min-width: 0; }
+      .mounts a[download] { display: block; }
+      .mounts .callouts { font-size: 42px; }
+    }
+    @media (max-width: 23rem) {
+      .mounts figure { display: block; }
+      .mounts figcaption { width: auto; text-align: center; margin-left: 0; }
+      .mounts a[download] { display: inline; }
+    }
+    @media (min-width: 50rem) {
+      /* Match the image heights without cropping either view. */
+      .workstation { grid-template-columns: 1.333fr 1.755fr; }
+      .assembly { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>reBot Mods</h1>
-    <p>Notes on reBot hardware modifications and <a href="#downloads">3D model files</a>.</p>
+    <p>Hardware modifications and software for the reBot Arm RS.</p>
 
-    <!-- Repeat this section for each modification. -->
-    <section>
-      <h2>Modification name</h2>
-      <p>What changed, why, and how it worked in practice.</p>
-      <!-- Insert a photo or video here, with a short caption. -->
+    <section id="workstation">
+      <h2>Dual-arm workstation</h2>
+      <div class="workstation">
+        <a href="images/workstation.webp">
+          <img src="images/workstation.webp" width="1024" height="768"
+               alt="Two Star Arm leaders in the foreground control the two reBot arms on the workbench.">
+        </a>
+        <a href="images/workstation-layout.webp">
+          <img src="images/workstation-layout.webp" width="1320" height="752"
+               alt="CAD layout with arm bases 620 mm apart, center to center, and a camera midway between them, 650 mm above the work surface.">
+        </a>
+      </div>
     </section>
 
-    <h2 id="downloads">Downloads</h2>
-    <ul>
-      <!-- Link each available format to its file. -->
-      <li>Model name and version (STEP, STL, 3MF)</li>
-    </ul>
+    <section id="cameras">
+      <h2>Camera setup</h2>
+      <p>All three cameras use LRCP5020 USB 3.0 boards. Each wrist uses
+        <a href="https://item.taobao.com/item.htm?id=632692957575&amp;skuId=4519609133513">Xinjiahua’s IMX335 module with a 1.4 mm fisheye lens</a>.</p>
+      <div class="views">
+        <figure>
+          <a href="images/left-wrist.webp">
+            <img src="images/left-wrist.webp" width="960" height="720"
+                 alt="The left gripper is closed, with the open box to its right.">
+          </a>
+          <figcaption>Left wrist · fisheye</figcaption>
+        </figure>
+        <figure class="overhead">
+          <a href="images/overhead-view.webp">
+            <img src="images/overhead-view.webp" width="960" height="720"
+                 alt="Both grippers flank an open box and a red cable on the workbench.">
+          </a>
+          <figcaption>Overhead · wide angle</figcaption>
+        </figure>
+        <figure>
+          <a href="images/right-wrist.webp">
+            <img src="images/right-wrist.webp" width="960" height="720"
+                 alt="The open right gripper frames the work surface, with the box on the left.">
+          </a>
+          <figcaption>Right wrist · fisheye</figcaption>
+        </figure>
+      </div>
+
+      <div class="mounts">
+        <figure>
+          <button class="diagram" aria-pressed="false" aria-label="Label the desk base. A 20 × 20 mm post fits into the center socket. Two M4 × 12 mm screws enter from adjacent sides.">
+            <svg viewBox="0 -70 720 504" aria-hidden="true">
+              <image href="images/base.webp" width="720" height="360"/>
+              <g class="callouts">
+                <path d="M356 103 279 -8 H65 M292 147 330 355 H570 M386 172 366 355"/>
+                <circle cx="356" cy="103"/><circle cx="292" cy="147"/><circle cx="386" cy="172"/>
+                <text x="65" y="-22">20 × 20 mm post</text>
+                <text x="330" y="401">2 × M4 × 12 mm</text>
+              </g>
+            </svg>
+          </button>
+          <figcaption>Desk base <a href="models/desk-base.zip" download aria-label="Download desk base STEP file">STEP (.zip)</a></figcaption>
+        </figure>
+        <figure>
+          <button class="diagram" aria-pressed="false" aria-label="Label the overhead mount. Four camera holes on 34 × 34 mm centers and a side hole for one M4 × 12 mm screw.">
+            <svg viewBox="0 -70 720 504" aria-hidden="true">
+              <image href="images/overhead-mount.webp" width="720" height="360"/>
+              <g class="callouts">
+                <path d="M343 96 257 -8 H34 M264 315 342 358 H588"/>
+                <path d="M343 96 474 33 517 146 386 209 Z" stroke-dasharray="9 7"/>
+                <circle cx="343" cy="96"/><circle cx="474" cy="33"/>
+                <circle cx="517" cy="146"/><circle cx="386" cy="209"/><circle cx="264" cy="315"/>
+                <text x="34" y="-22">34 × 34 mm</text>
+                <text x="342" y="401">1 × M4 × 12 mm</text>
+              </g>
+            </svg>
+          </button>
+          <figcaption>Overhead mount <a href="models/overhead-mount.zip" download aria-label="Download overhead mount STEP file">STEP (.zip)</a></figcaption>
+        </figure>
+        <figure>
+          <button class="diagram" aria-pressed="false" aria-label="Label the wrist mount. An 8 × 5 mm cable slot in the camera frame and four holes for the original wrist screws.">
+            <svg viewBox="0 -70 720 504" aria-hidden="true">
+              <image href="images/wrist-mount.webp" width="720" height="360"/>
+              <g class="callouts">
+                <path d="M556 110 633 -8 H196 M232 239 311 356 H581 M258 304 311 356"/>
+                <circle cx="556" cy="110"/><circle cx="232" cy="239"/><circle cx="258" cy="304"/>
+                <text x="176" y="-22">8 × 5 mm cable slot</text>
+                <text x="311" y="401">Wrist screws</text>
+              </g>
+            </svg>
+          </button>
+          <figcaption>Wrist mount <a href="models/wrist-mount.zip" download aria-label="Download wrist mount STEP file">STEP (.zip)</a></figcaption>
+        </figure>
+      </div>
+
+      <details>
+        <summary>Mounting hardware and assembly</summary>
+        <div class="assembly">
+          <div>
+            <h3>One overhead post</h3>
+            <ul>
+              <li>1 × <a href="https://item.jd.com/10119722066835.html">European 2020 aluminum extrusion</a>, 20 × 20 × 800 mm, 1.8 mm wall, slot 6</li>
+              <li>3 × <a href="https://item.jd.com/10111184748769.html">M4 × 12 mm socket head cap screws</a></li>
+              <li>3 × <a href="https://item.jd.com/59186207391.html">M4 spring T-nuts</a> for European 20-series profiles</li>
+              <li>2 × <a href="https://item.jd.com/100104183382.html">4-inch G-clamps</a></li>
+            </ul>
+            <h3>Camera boards and wrists</h3>
+            <p>Print one base, one overhead mount and two wrist mounts. Keep the 38 × 38 mm board intact. Use the original camera screws in the four outer holes, spaced 34 × 34 mm apart. The printed holes are 1.9 mm in diameter and 5 mm deep.</p>
+            <p>Reuse the wrist fasteners. Route each cable through the 8 × 5 mm slot before seating the board. Leave enough slack for the wrist to turn.</p>
+          </div>
+          <div class="section-view" role="group" aria-label="Post cross-section and assembly steps">
+            <input type="radio" id="base-view" name="post" checked>
+            <label for="base-view">Desk base</label>
+            <input type="radio" id="upper-view" name="post">
+            <label for="upper-view">Overhead mount</label>
+            <button class="diagram" aria-pressed="false" aria-label="Label the post cross-section. Each M4 × 12 mm screw threads into a spring T-nut behind the slot lips.">
+            <svg viewBox="0 0 380 286" aria-hidden="true">
+              <defs>
+                <pattern id="section-hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse">
+                  <rect width="1.6" height="1.6" fill="#d6d8e6"/>
+                  <path d="M0 1.6 1.6 0" stroke="#757787" stroke-width=".13"/>
+                </pattern>
+                <!-- Cross-section in millimeters, centered on the extrusion. -->
+                <path id="corner" d="M3.6 -10 H9 Q10 -10 10 -9 V-3.6 H9.5 V-3.1 H8.2 V-6 L7 -6 3.9 -2.9 V0 H2.5 A2.5 2.5 0 0 0 0 -2.5 V-3.9 H2.9 L6 -7 V-8.2 H3.1 V-9.5 H3.6 Z"/>
+                <g id="lock">
+                  <path d="M8.2 -4.8 H6.4 L5.2 -3.6 V3.6 L6.4 4.8 H8.2 Z" fill="#ffbe32"/>
+                  <path d="M5 -2 H17 V-3.5 H21 V3.5 H17 V2 H5 Z" fill="#688ae6"/>
+                  <path d="M19 -1.5 H21 V1.5 H19" fill="white"/>
+                  <path d="M6 -2 V2 M7 -2 V2 M8 -2 V2 M9 -2 V2 M10 -2 V2" stroke="#253b87"/>
+                </g>
+              </defs>
+              <g transform="translate(143 152) scale(5.5)" stroke="#171821" stroke-width=".21" stroke-linejoin="round">
+                <g fill="#f1f1f4">
+                  <use href="#corner"/><use href="#corner" transform="rotate(90)"/>
+                  <use href="#corner" transform="rotate(180)"/><use href="#corner" transform="rotate(270)"/>
+                </g>
+                <g fill="url(#section-hatch)">
+                  <path class="base" d="M18 -4.75 V-18 H-18 V18 H-4.75 V17 H-3 V10.4 H-10.4 V2.3 H-7.7 V-2.3 H-10.4 V-10.4 H-2.3 V-7.7 H2.3 V-10.4 H10.4 V-3 H17 V-4.75 Z M18 4.75 V18 H4.75 V17 H3 V10.4 H10.4 V3 H17 V4.75 Z"/>
+                  <path class="upper" d="M20 -4.8 V-12 L18 -21 H-18 L-20 -12 V10.4 H-10.4 V-10.4 H10.4 V-3 H17 V-4.8 Z M20 4.8 V10.4 H10.4 V3 H17 V4.8 Z"/>
+                </g>
+                <use href="#lock"/>
+                <use class="base" href="#lock" transform="rotate(90)"/>
+              </g>
+              <g class="callouts">
+                <path d="M117 126 51 26 H15 M181 131 227 26 H263 M245 165 282 210 H320"/>
+                <text x="15" y="19">2020 post</text>
+                <text x="232" y="19">M4 spring T-nut</text>
+                <text x="272" y="230">M4 × 12 mm</text>
+              </g>
+            </svg>
+            </button>
+            <p class="base">Place two spring T-nuts in adjacent slots. Seat the post 20 mm deep. Start both screws, then tighten them alternately. Line up the base with the desk edge and clamp both flat pads.</p>
+            <p class="upper">Place the third spring T-nut in the side slot. Align it with the bracket hole, set the camera height and tighten the screw from the side. Point the camera cable away from the post.</p>
+          </div>
+        </div>
+      </details>
+    </section>
   </main>
+  <dialog id="preview" aria-label="Image preview">
+    <button type="button" aria-label="Close image preview"><img alt=""></button>
+  </dialog>
+  <script>
+    const preview = document.getElementById('preview');
+    const enlarged = preview.querySelector('img');
+    if (preview.showModal) {
+      for (const link of document.querySelectorAll('a[href^="images/"]')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          enlarged.src = link.href;
+          enlarged.alt = link.querySelector('img').alt;
+          preview.showModal();
+        });
+      }
+      preview.addEventListener('click', () => preview.close());
+    }
+
+    // A tap or click keeps a drawing labeled until the next tap or Escape.
+    function clearLabels() {
+      document.querySelector('.diagram[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    }
+    document.addEventListener('click', event => {
+      const drawing = event.target.closest('.diagram');
+      const show = drawing?.getAttribute('aria-pressed') === 'false';
+      clearLabels();
+      if (show) drawing.setAttribute('aria-pressed', 'true');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') clearLabels();
+    });
+  </script>
 </body>
 </html>
