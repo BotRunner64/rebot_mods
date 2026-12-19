@@ -30,15 +30,10 @@
     #preview button { display: block; }
     #preview img { width: auto; max-width: 96vw; max-height: 94vh; max-height: 94dvh; }
     .workstation, .views, .mounts, .assembly, .gripper { display: grid; gap: 1.25rem; }
-    .gripper { margin: 1rem 0; align-items: center; }
-    .gripper figure { text-align: center; font-size: .9rem; }
-    .gripper figcaption { margin-top: .6rem; }
     .gripper .diagram { max-width: 29rem; }
-    .tape-pattern { max-width: 24rem; margin: auto; }
-    #linear-gripper h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
     .gripper .callouts { font-size: 32px; }
     .gripper .axes { stroke-width: 2; stroke-dasharray: 9 7; }
-    .views, .mounts {
+    .views, .mounts, .gripper {
       grid-template-columns: repeat(3, 1fr);
       margin: 1rem 0;
       text-align: center;
@@ -96,6 +91,7 @@
       .views { font-size: .8125rem; }
     }
     @media (max-width: 49.99rem) {
+      .gripper { grid-template-columns: 1fr; }
       .mounts { grid-template-columns: 1fr; gap: .6rem; }
       .mounts figure { display: flex; align-items: center; max-width: 27rem; margin: auto; width: 100%; }
       .mounts figcaption { width: 7.2rem; text-align: left; margin-left: 1rem; }
@@ -111,7 +107,6 @@
     @media (min-width: 50rem) {
       /* Match the image heights without cropping either view. */
       .workstation { grid-template-columns: 1.333fr 1.755fr; }
-      .gripper { grid-template-columns: 1fr 1.18fr; }
       .assembly { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
     }
   </style>
@@ -283,27 +278,23 @@
         </a>
         <figure>
           <button class="diagram" aria-pressed="false"
-                  aria-label="Show one jaw in exploded view. Two M3 × 12 mm screws pass through the RS5 base into two M3 hex nuts seated in the finger.">
-            <svg viewBox="0 0 800 500" aria-hidden="true">
+                  aria-label="Show one jaw in exploded view. Two M3 × 12 mm screws pass through the gripper base into two M3 hex nuts seated in the finger.">
+            <svg viewBox="0 -50 800 600" aria-hidden="true">
               <image href="images/linear-gripper.webp" width="800" height="500"/>
               <g class="callouts">
                 <image href="images/linear-exploded.webp" width="800" height="500"/>
                 <path class="axes" d="M117 303 470 360 684 394 M154 270 507 326 721 361"/>
                 <path d="M113 260 66 163 H25 M233 363 171 438 H58 M496 149 586 87 H750 M725 361 685 272 H601"/>
                 <text x="25" y="149">2 × M3 × 12 mm</text>
-                <text x="58" y="477">RS5 base</text>
+                <text x="58" y="477">Gripper base</text>
                 <text x="565" y="74">Linear finger</text>
                 <text x="584" y="257">2 × M3 nuts</text>
               </g>
             </svg>
           </button>
           <figcaption><a href="models/linear-gripper.zip" download>Linear gripper STEP files (.zip)</a><br>
-            Print two RS5 bases and one of each finger per arm.</figcaption>
+            Print two bases and one of each finger per arm.</figcaption>
         </figure>
-      </div>
-
-      <h3>Grip tape</h3>
-      <div class="gripper">
         <figure>
           <a href="images/gripper-tapes.webp">
             <img src="images/gripper-tapes.webp" width="960" height="720" loading="lazy"
@@ -312,17 +303,8 @@
           <figcaption>
             <a href="https://detail.tmall.com/item.htm?id=765148224987">3M foam tape</a> (left) ·
             <a href="https://detail.tmall.com/item.htm?id=839352609362">3M Safety-Walk</a> (right)<br>
-            For narrow rolls, lay strips edge to edge before tracing.
+            <a href="templates/linear-grip-tape.pdf" download>Grip tape cutting template (PDF)</a>
           </figcaption>
-        </figure>
-        <figure>
-          <a href="templates/linear-grip-tape.pdf" download>
-            <img class="tape-pattern" src="images/linear-grip-tape.svg" width="400" height="220"
-                 alt="Left and right cutting patterns with triangular center openings and clearance notches.">
-            Grip tape cutting template (A4 PDF)
-          </a>
-          <figcaption>Print at 100% and check the 50 mm line.<br>
-            Trace each piece onto the tape backing with the letter facing up.</figcaption>
         </figure>
       </div>
     </section>
