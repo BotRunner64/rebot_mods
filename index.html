@@ -18,6 +18,13 @@
     p { margin: .5em 0; }
     img, video { display: block; width: 100%; height: auto; }
     #teleoperation video { max-width: 768px; margin: 1rem auto; }
+    .policy-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+    .policy-videos video { max-width: 640px; margin: auto; }
     a[aria-haspopup="dialog"] { cursor: zoom-in; }
     html:has(#preview[open]) { overflow: hidden; }
     #preview, #preview button {
@@ -312,13 +319,31 @@
 
     <section id="teleoperation">
       <h2>Dual-arm teleoperation</h2>
-      <p>rebot_control on <a href="https://github.com/BotRunner64/rebot_control">GitHub</a> includes code for arm control, teleoperation, data collection and policy deployment.</p>
-      <p>The public dataset on <a href="https://modelscope.cn/datasets/BingqianWu/rebot-manipulation">ModelScope</a> contains a selection of trajectories I recorded for dual-arm manipulation tasks.</p>
+      <p>rebot_control on <a href="https://github.com/BotRunner64/rebot_control">GitHub</a> supports arm control, teleoperation, data collection and policy deployment.</p>
+      <p><a href="https://modelscope.cn/datasets/BingqianWu/rebot-manipulation">ModelScope</a> hosts a selection of dual-arm manipulation trajectories.</p>
       <video controls playsinline preload="none" width="768" height="432"
              poster="images/teleoperation.webp" src="videos/teleoperation.mp4"
              aria-label="An operator uses two Star Arms to fold and move a desk mat with the reBot arms.">
         <a href="videos/teleoperation.mp4">Watch dual-arm teleoperation (MP4)</a>
       </video>
+    </section>
+
+    <section id="policy-deployment">
+      <h2>Policy deployment</h2>
+      <p>π₀.₅ was fine-tuned on teleoperation data and deployed with <a href="https://github.com/BotRunner64/openpi_rebot">openpi_rebot</a>.</p>
+      <p>Both videos show autonomous runs at 1× speed.</p>
+      <div class="policy-videos">
+        <video controls playsinline preload="none" width="640" height="360"
+               poster="images/packing.webp" src="videos/packing.mp4"
+               aria-label="One arm opens the backpack and holds it while the other packs the items on the desk. The first arm then closes the flap.">
+          <a href="videos/packing.mp4">Watch π₀.₅ pack a backpack (MP4)</a>
+        </video>
+        <video controls playsinline preload="none" width="640" height="360"
+               poster="images/bottle-cap.webp" src="videos/bottle-cap.mp4"
+               aria-label="One arm lifts and holds a bottle while the other unscrews the cap.">
+          <a href="videos/bottle-cap.mp4">Watch π₀.₅ unscrew a bottle cap (MP4)</a>
+        </video>
+      </div>
     </section>
   </main>
   <dialog id="preview" aria-label="Image preview">
